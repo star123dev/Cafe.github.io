@@ -3,32 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kulhad & Co. | Authentic Indian Cafe</title>
-  <!-- Google Fonts for Warm Indian Aesthetic -->
+  <title>Kulhad & Co. | Indian Cafe</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/main.css" />
+  <style>
+    :root {
+      --bg-cream: #fdf8f2;
+      --surface-white: #ffffff;
+      --primary-chai: #c85a32;
+      --primary-chai-dark: #a34320;
+      --text-espresso: #2b1b12;
+      --text-muted: #6b564a;
+      --border-soft: #eadfd3;
+      --shadow-card: 0 8px 24px rgba(43, 27, 18, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background-color: rgba(253, 248, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-chai);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-espresso);
+      font-weight: 500;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-chai);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-chai-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #fff;
+      border: 1.5px solid #fff;
+    }
+
+    .hero {
+      min-height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: linear-gradient(135deg, #2b1b12 0%, #5c2c16 100%);
+      color: #fff;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      margin-bottom: 1.6rem;
+      color: #f6ede4;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .menu-section,
+    .booking-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 6%;
+    }
+
+    .menu-section h2,
+    .booking-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+
+    .tab {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-white);
+      color: var(--text-espresso);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tab.active,
+    .tab:hover {
+      background-color: var(--primary-chai);
+      color: #fff;
+      border-color: var(--primary-chai);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.1rem;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--primary-chai);
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #fff3d6;
+      color: #8a5a00;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .booking-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      background: var(--surface-white);
+      padding: 1.8rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .booking-form input {
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #d8c8b8;
+      font-family: inherit;
+    }
+
+    .booking-form button {
+      grid-column: 1 / -1;
+    }
+
+    #booking-status {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: 500;
+      color: var(--primary-chai-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background-color: var(--text-espresso);
+      color: #f3e8dd;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- 1. Navbar -->
   <header class="navbar">
     <div class="logo">Kulhad & Co.</div>
     <nav>
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#menu">Menu</a></li>
-        <li><a href="#about">Our Story</a></li>
-        <li><a href="#booking">Book a Table</a></li>
+        <li><a href="#booking">Book Table</a></li>
       </ul>
     </nav>
-    <a href="#menu" class="btn-primary">Order Now</a>
+    <a href="#menu" class="btn-primary">Menu</a>
   </header>
 
-  <!-- 2. Hero Section -->
   <section id="home" class="hero">
     <div class="hero-content">
       <h1>Har Sip Mein Ghar Jaisa Sukoon</h1>
-      <p>Freshly brewed Adrak Chai, Crispy Samosas, aur Doston wali Mehfil.</p>
+      <p>Adrak Chai, Filter Coffee, Bun Maska aur Crispy Snacks ka swad.</p>
       <div class="hero-buttons">
         <a href="#menu" class="btn-primary">Explore Menu</a>
         <a href="#booking" class="btn-secondary">Reserve Table</a>
@@ -36,43 +293,139 @@
     </div>
   </section>
 
-  <!-- 3. Interactive Menu Section (TypeScript yahan data inject karega) -->
   <section id="menu" class="menu-section">
-    <h2>Hamara Special Menu</h2>
-    
-    <!-- Category Filter Buttons -->
+    <h2>Hamara Menu</h2>
     <div class="filter-tabs" id="filter-tabs">
       <button class="tab active" data-category="all">All</button>
       <button class="tab" data-category="chai-coffee">Chai & Coffee</button>
-      <button class="tab" data-category="snacks">Desi Snacks</button>
+      <button class="tab" data-category="snacks">Snacks</button>
       <button class="tab" data-category="combos">Combos</button>
     </div>
-
-    <!-- Menu Items Grid -->
-    <div class="menu-grid" id="menu-container">
-      <!-- TypeScript se menu cards yahan aayenge -->
-    </div>
+    <div class="menu-grid" id="menu-container"></div>
   </section>
 
-  <!-- 4. Table Reservation Section -->
   <section id="booking" class="booking-section">
-    <h2>Apni Table Book Karein</h2>
+    <h2>Table Booking</h2>
     <form id="booking-form" class="booking-form">
       <input type="text" id="customer-name" placeholder="Aapka Naam" required />
-      <input type="tel" id="customer-phone" placeholder="WhatsApp Number" required />
-      <input type="number" id="guest-count" placeholder="Kitne Log? (e.g. 2)" min="1" max="20" required />
+      <input type="tel" id="customer-phone" placeholder="Phone Number" required />
+      <input type="number" id="guest-count" placeholder="Guests (e.g. 2)" min="1" max="20" required />
       <input type="date" id="booking-date" required />
-      <button type="submit" class="btn-primary">Confirm Booking</button>
+      <button type="submit" class="btn-primary">Book Now</button>
     </form>
     <p id="booking-status"></p>
   </section>
 
-  <!-- 5. Footer -->
   <footer>
     <p>© 2026 Kulhad & Co. | Open Daily: 8:00 AM – 11:00 PM</p>
   </footer>
 
-  <!-- TypeScript Entry File -->
-  <script type="module" src="./src/main.ts"></script>
+  <!-- TypeScript-style typed logic (compiled/compatible JS for instant browser run) -->
+  <script>
+    /** @typedef {'chai-coffee' | 'snacks' | 'combos'} Category */
+
+    /**
+     * @typedef {Object} MenuItem
+     * @property {string} id
+     * @property {string} name
+     * @property {string} description
+     * @property {number} price
+     * @property {Category} category
+     * @property {boolean} [isBestseller]
+     */
+
+    /** @type {MenuItem[]} */
+    const cafeMenu = [
+      {
+        id: '1',
+        name: 'Adrak Elaichi Kulhad Chai',
+        description: 'Freshly brewed tea with crushed ginger and green cardamom.',
+        price: 45,
+        category: 'chai-coffee',
+        isBestseller: true
+      },
+      {
+        id: '2',
+        name: 'South Indian Filter Coffee',
+        description: 'Strong decoction poured with frothy milk in brass davara.',
+        price: 70,
+        category: 'chai-coffee'
+      },
+      {
+        id: '3',
+        name: 'Crispy Punjabi Samosa (2 pcs)',
+        description: 'Spiced potato filling served with mint and tamarind chutneys.',
+        price: 60,
+        category: 'snacks',
+        isBestseller: true
+      },
+      {
+        id: '4',
+        name: 'Bun Maska & Chai Combo',
+        description: 'Soft buttered bun paired with hot masala chai.',
+        price: 110,
+        category: 'combos',
+        isBestseller: true
+      }
+    ];
+
+    const menuContainer = document.getElementById('menu-container');
+    const filterTabs = document.getElementById('filter-tabs');
+    const bookingForm = document.getElementById('booking-form');
+    const bookingStatus = document.getElementById('booking-status');
+
+    /** @param {string} category */
+    function renderMenu(category) {
+      if (!menuContainer) return;
+
+      const items = category === 'all'
+        ? cafeMenu
+        : cafeMenu.filter((item) => item.category === category);
+
+      menuContainer.innerHTML = items.map((item) => `
+        <article class="menu-card">
+          <div>
+            <div class="menu-card-top">
+              <h3>${item.name}</h3>
+              <span class="price">₹${item.price}</span>
+            </div>
+            <p>${item.description}</p>
+          </div>
+          <div>
+            ${item.isBestseller ? '<span class="badge">Bestseller</span>' : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterTabs?.addEventListener('click', (event) => {
+      const target = /** @type {HTMLElement | null} */ (event.target);
+      if (!target || !target.matches('.tab')) return;
+
+      filterTabs.querySelectorAll('.tab').forEach((btn) => btn.classList.remove('active'));
+      target.classList.add('active');
+
+      const selectedCategory = target.getAttribute('data-category') || 'all';
+      renderMenu(selectedCategory);
+    });
+
+    bookingForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nameInput = /** @type {HTMLInputElement | null} */ (document.getElementById('customer-name'));
+      const guestsInput = /** @type {HTMLInputElement | null} */ (document.getElementById('guest-count'));
+      const dateInput = /** @type {HTMLInputElement | null} */ (document.getElementById('booking-date'));
+
+      const name = nameInput?.value.trim() || 'Guest';
+      const guests = guestsInput?.value || '2';
+      const date = dateInput?.value || 'aaj';
+
+      if (bookingStatus) {
+        bookingStatus.textContent = `Shukriya ${name}! ${guests} guests ke liye table request (${date}) note kar li gayi hai.`;
+      }
+      bookingForm.reset();
+    });
+
+    renderMenu('all');
+  </script>
 </body>
-</html>
+  </html>
