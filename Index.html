@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kulhad & Co. | Authentic Indian Cafe</title>
+  <!-- Google Fonts for Warm Indian Aesthetic -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- 1. Navbar -->
+  <header class="navbar">
+    <div class="logo">Kulhad & Co.</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#booking">Book a Table</a></li>
+      </ul>
+    </nav>
+    <a href="#menu" class="btn-primary">Order Now</a>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Har Sip Mein Ghar Jaisa Sukoon</h1>
+      <p>Freshly brewed Adrak Chai, Crispy Samosas, aur Doston wali Mehfil.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#booking" class="btn-secondary">Reserve Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Menu Section (TypeScript yahan data inject karega) -->
+  <section id="menu" class="menu-section">
+    <h2>Hamara Special Menu</h2>
+    
+    <!-- Category Filter Buttons -->
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="tab active" data-category="all">All</button>
+      <button class="tab" data-category="chai-coffee">Chai & Coffee</button>
+      <button class="tab" data-category="snacks">Desi Snacks</button>
+      <button class="tab" data-category="combos">Combos</button>
+    </div>
+
+    <!-- Menu Items Grid -->
+    <div class="menu-grid" id="menu-container">
+      <!-- TypeScript se menu cards yahan aayenge -->
+    </div>
+  </section>
+
+  <!-- 4. Table Reservation Section -->
+  <section id="booking" class="booking-section">
+    <h2>Apni Table Book Karein</h2>
+    <form id="booking-form" class="booking-form">
+      <input type="text" id="customer-name" placeholder="Aapka Naam" required />
+      <input type="tel" id="customer-phone" placeholder="WhatsApp Number" required />
+      <input type="number" id="guest-count" placeholder="Kitne Log? (e.g. 2)" min="1" max="20" required />
+      <input type="date" id="booking-date" required />
+      <button type="submit" class="btn-primary">Confirm Booking</button>
+    </form>
+    <p id="booking-status"></p>
+  </section>
+
+  <!-- 5. Footer -->
+  <footer>
+    <p>© 2026 Kulhad & Co. | Open Daily: 8:00 AM – 11:00 PM</p>
+  </footer>
+
+  <!-- TypeScript Entry File -->
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
